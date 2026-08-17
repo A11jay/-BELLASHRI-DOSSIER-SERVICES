@@ -1,0 +1,91 @@
+.dosage-section {
+  background-color: var(--color-primary);
+  color: var(--color-bg-white);
+  padding: 100px 0;
+}
+
+.dosage-section .section-title {
+  color: var(--color-bg-white);
+}
+
+.dosage-section .section-subtitle {
+  color: var(--color-border);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 200px);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.bento-item {
+  background-color: var(--color-primary-light);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-item:hover {
+  transform: scale(1.02);
+  background-color: rgba(0, 168, 150, 0.1);
+  border-color: var(--color-accent-teal);
+}
+
+.bento-icon {
+  color: var(--color-accent-cyan);
+  opacity: 0.8;
+  margin-bottom: auto;
+}
+
+.bento-title {
+  color: var(--color-bg-white);
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.bento-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* Bento Layout Mapping */
+.bento-1 { grid-column: span 2; grid-row: span 1; }
+.bento-2 { grid-column: span 1; grid-row: span 2; justify-content: center; align-items: center; text-align: center; }
+.bento-2 .bento-icon { margin-bottom: 20px; }
+.bento-3 { grid-column: span 1; grid-row: span 1; }
+.bento-4 { grid-column: span 1; grid-row: span 1; }
+.bento-5 { grid-column: span 1; grid-row: span 1; }
+.bento-6 { grid-column: span 2; grid-row: span 1; }
+
+@media (max-width: 992px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  .bento-item {
+    grid-column: span 1;
+    grid-row: span 1;
+    height: 200px;
+  }
+  .bento-2 { justify-content: flex-end; align-items: flex-start; text-align: left; }
+  .bento-2 .bento-icon { margin-bottom: auto; }
+  .bento-1, .bento-6 { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-item {
+    grid-column: span 1 !important;
+  }
+}

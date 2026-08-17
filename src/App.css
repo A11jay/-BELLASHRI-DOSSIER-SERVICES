@@ -1,0 +1,4 @@
+/* App specific styles, global styles are in index.css */
+main {
+  padding-top: var(--nav-height);
+}
